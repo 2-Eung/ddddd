@@ -1,6 +1,7 @@
 package com.example.swagger_study_demo.dto;
 
 import com.example.swagger_study_demo.entity.Book;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,15 +14,24 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Schema(description = "도서 응답 DTO")
 public class BookResponse {
 
+    @Schema(description = "도서 ID", example = "1")
     private Long id;
+    @Schema(description = "도서 제목", example = "Spring Boot 완벽 가이드")
     private String title;
+    @Schema(description = "ISBN", example = "978-01234567890")
     private String isbn;
+    @Schema(description = "출간일", example = "2025-10-14")
     private LocalDate publishedDate;
+    @Schema(description = "가격", example = "25000")
     private Integer price;
+    @Schema(description = "도서 상태", example = "AVAILABLE")
     private Book.BookStatus status;
+    @Schema(description = "저자 정보")
     private AuthorResponse author;
+    @Schema(description = "생성일시", example = "2025-10-14T10:48:00")
     private LocalDateTime createdAt;
 
     public static BookResponse from(Book book) {
